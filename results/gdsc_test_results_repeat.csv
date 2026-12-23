@@ -1,0 +1,6 @@
+Model,MAE,RMSE,R2,evaluation_status
+Dummy (mean),2.092571182700749,2.7589001436746687,-2.6552416182212824e-05,repeat_on_previously_accessed_test_partition
+OLS,1.0464988307093563,1.390797180081325,0.745863426117576,repeat_on_previously_accessed_test_partition
+Tuned Ridge,1.0464937685534372,1.3907968081346573,0.7458635620471572,repeat_on_previously_accessed_test_partition
+Tuned Lasso,1.050867774878391,1.3959276125968016,0.7439850280681058,repeat_on_previously_accessed_test_partition
+Random Forest,1.0293211574339167,1.374109209085597,0.7519255322589188,repeat_on_previously_accessed_test_partition

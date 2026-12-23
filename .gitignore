@@ -1,0 +1,16 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+# Original datasets and local generated experiment artifacts
+*.tsv
+*.xlsx
+classification/figures/
+classification/data/
+classification/requirements.txt.bak
+regression/data/
+regression/figures_q3/
+regression/tables_q3/

@@ -1,0 +1,9 @@
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.1
+matplotlib==3.10.8
+ipython==9.10.0
+ipykernel==7.2.0
+nbconvert==7.17.2
+psutil==7.2.2
