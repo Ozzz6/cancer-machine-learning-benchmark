@@ -55,9 +55,21 @@ Random Forest had the lowest validation RMSE, but its improvement over linear ba
 
 [Regularization cross-validation](results/figures/gdsc_regularization.png) · [Permutation importance](results/figures/gdsc_feature_importance.png) · [Validation table](results/gdsc_final_validation_candidates.csv) · [Repeated test table](results/gdsc_test_results_repeat.csv)
 
+## Datasets and data access
+
+| Analysis | Dataset and release | Source | Required local input |
+|---|---|---|---|
+| NSCLC classification | AACR Project GENIE BPC NSCLC v2.0-public | [Official dataset](https://aacrprojectgenie.org/data/bpc-nsclc-v2-0-public/) · [cBioPortal study](https://genie.cbioportal.org/study/summary?id=nsclc_public_genie_bpc) | `data/nsclc_public_genie_bpc_clinical_data.tsv` |
+| Drug sensitivity regression | GDSC2 fitted dose-response, release 8.5 (27 Oct 2023) | [Official downloads](https://www.cancerrxgene.org/downloads/drug_data) · [Sanger archive XLSX](https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/GDSC2_fitted_dose_response_27Oct23.xlsx) | `data/GDSC2_fitted_dose_response_27Oct23.xlsx` |
+
+See [data/README.md](data/README.md) for step-by-step data access instructions, original file fingerprints, references, alternate download links, and reuse considerations. Raw datasets are not included.
+
 ## Repository structure
 
 ```text
+data/
+  README.md
+  .gitignore
 classification/
   nsclc_histology_classification.ipynb
   requirements.txt
@@ -75,9 +87,7 @@ results/
 
 The original experiments used Python 3.13.11 on Windows 10. CPU execution is supported. The requirements files preserve the original reported package versions. Open each notebook in Jupyter or VS Code and run it from its own directory using the corresponding Python environment.
 
-1. Obtain the source data from the original providers and comply with their respective access, attribution, and reuse terms. Raw input data is intentionally not distributed here.
-   - **NSCLC:** [cBioPortal](https://www.cbioportal.org/), study identifier `nsclc_public_genie_bpc`. Place `nsclc_public_genie_bpc_clinical_data.tsv` in `classification/`, or point `CENG463_DATA_DIR` to its containing directory.
-   - **GDSC2:** [GDSC drug data downloads](https://www.cancerrxgene.org/downloads/drug_data), release 8.5. Place `GDSC2_fitted_dose_response_27Oct23.xlsx` (Sheet1) in `regression/`, or set `GDSC2_DATA_PATH` to its complete file path.
+1. Follow the [data access guide](data/README.md) to download the original input files into the root `data/` directory. The notebooks discover those files automatically. For alternative paths, set `CENG463_DATA_DIR` to the directory containing the NSCLC TSV or `GDSC2_DATA_PATH` to the full path of the GDSC2 XLSX. Follow the respective providers' data-use and attribution requirements.
 2. Install dependencies in the corresponding directory:
 
    ```bash

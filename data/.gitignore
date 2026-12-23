@@ -1,0 +1,4 @@
+# Keep only documentation in version control; download data locally.
+*
+!.gitignore
+!README.md
